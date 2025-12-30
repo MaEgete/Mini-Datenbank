@@ -21,7 +21,7 @@ void Database::loadDatabase() {
     std::string line;
 
     while (std::getline(infile, line)) {
-#
+
         if (line.empty()) continue;
 
         std::stringstream ss(line);
@@ -46,6 +46,10 @@ void Database::loadDatabase() {
 
 void Database::printDatabase() {
     std::cout << "TABLE - PERSON" << std::endl;
+    if (table_person.empty()) {
+        std::cout << "Keine Einträge vorhanden!" << std::endl;
+        return;
+    }
     for (const Person& person : table_person) {
         std::cout << "ID: " << person.getid() << ", Name: " << person.getname() << ", Age: " << person.getage() << std::endl;
     }
@@ -99,7 +103,7 @@ void Database::saveToFile() {
     ofstream.close();
 }
 
-bool Database::searchItem(const Person& person) {
+bool Database::searchItem(const Person& person) const {
     for (const auto& var : table_person) {
         if (var.getid() == person.getid()) {
             std::cout << "Person mit der ID " << person.getid() << " wurde gefunden" << std::endl;
@@ -107,4 +111,9 @@ bool Database::searchItem(const Person& person) {
         }
     }
     return false;
+}
+
+void Database::deleteDatabse() {
+    table_person.clear();
+    saveToFile();
 }

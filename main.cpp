@@ -27,6 +27,13 @@ int main() {
 
     db.printDatabase();
 
+    db.addItem(person);
+    db.addItem(person2);
+
+    db.deleteDatabse();
+
+    db.printDatabase();
+
 
     return 0;
 }

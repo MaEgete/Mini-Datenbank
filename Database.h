@@ -42,9 +42,9 @@ public:
     void saveToFile();
 
 
-    bool searchItem(const Person& person);
+    bool searchItem(const Person& person) const;
 
-
+    void deleteDatabse();
 
 };
 
